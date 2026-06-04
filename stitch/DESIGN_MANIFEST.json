@@ -1,0 +1,24 @@
+[
+  {
+    "screenId": "d406765f68c94cc0be740a145146ada1",
+    "title": "Game Settings - LatchOrbit Lite",
+    "htmlFile": "d406765f68c94cc0be740a145146ada1.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzljODAyNjhlYzZiMjRjN2Y5YmU4M2NiOTRmNmFmZGE1EgsSBxCN19Wi9xcYAZIBIwoKcHJvamVjdF9pZBIVQhM2NjM5NjAxNzUzNDU5MjQyNjMy&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/latchorbit-lite-daaff618/stitch/d406765f68c94cc0be740a145146ada1.html",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  },
+  {
+    "screenId": "c3b53f6a4ca94dad86790b2e5c8dd249",
+    "title": "Gameplay - LatchOrbit Lite",
+    "htmlFile": "c3b53f6a4ca94dad86790b2e5c8dd249.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ7Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpaCiVodG1sXzM3MTcwODgzZGFjYzRhZmVhY2JkMmY1NWIzMDQ4OGU3EgsSBxCN19Wi9xcYAZIBIwoKcHJvamVjdF9pZBIVQhM2NjM5NjAxNzUzNDU5MjQyNjMy&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/latchorbit-lite-daaff618/stitch/c3b53f6a4ca94dad86790b2e5c8dd249.html",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  }
+]

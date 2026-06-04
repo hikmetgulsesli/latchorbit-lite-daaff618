@@ -1,0 +1,20 @@
+[
+  {
+    "screenId": "d406765f68c94cc0be740a145146ada1",
+    "name": "Game Settings - LatchOrbit Lite",
+    "type": "settings",
+    "description": "Game Settings - LatchOrbit Lite screen",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  },
+  {
+    "screenId": "c3b53f6a4ca94dad86790b2e5c8dd249",
+    "name": "Gameplay - LatchOrbit Lite",
+    "type": "game",
+    "description": "Gameplay - LatchOrbit Lite screen",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  }
+]

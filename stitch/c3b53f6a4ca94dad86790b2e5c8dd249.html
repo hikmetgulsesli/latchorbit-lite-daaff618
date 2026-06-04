@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LatchOrbit Lite - Gameplay</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#ecb2ff",
+                        "on-tertiary-fixed": "#201c00",
+                        "on-primary-container": "#00566a",
+                        "tertiary-fixed": "#fde400",
+                        "inverse-primary": "#00677f",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#480063",
+                        "tertiary": "#f6de00",
+                        "secondary-fixed": "#f8d8ff",
+                        "on-primary-fixed": "#001f28",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-background": "#e5e2e1",
+                        "primary-fixed": "#b7eaff",
+                        "surface": "#131313",
+                        "surface-container-highest": "#353534",
+                        "outline": "#859399",
+                        "inverse-surface": "#e5e2e1",
+                        "background": "#131313",
+                        "surface-bright": "#393939",
+                        "error-container": "#93000a",
+                        "surface-tint": "#4cd6ff",
+                        "tertiary-fixed-dim": "#dec800",
+                        "on-secondary": "#520071",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#594f00",
+                        "primary-container": "#00d1ff",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#313030",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed-variant": "#004e60",
+                        "tertiary-container": "#d7c200",
+                        "surface-dim": "#131313",
+                        "primary-fixed-dim": "#4cd6ff",
+                        "on-tertiary-fixed-variant": "#504700",
+                        "surface-container": "#201f1f",
+                        "on-surface-variant": "#bbc9cf",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary-container": "#cf5cff",
+                        "on-primary": "#003543",
+                        "on-secondary-fixed": "#320047",
+                        "on-tertiary": "#373100",
+                        "secondary-fixed-dim": "#ecb2ff",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#a4e6ff",
+                        "outline-variant": "#3c494e",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "hud-gap": "2rem",
+                        "hud-margin": "1.5rem",
+                        "container-padding": "1rem",
+                        "stack-sm": "0.5rem",
+                        "stack-xs": "0.25rem"
+                    },
+                    "fontFamily": {
+                        "hud-label": ["JetBrains Mono"],
+                        "button": ["Sora"],
+                        "display-md": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "body-sm": ["JetBrains Mono"],
+                        "h1-mobile": ["Sora"],
+                        "hud-value": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "hud-label": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "button": ["16px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "display-md": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h1-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "hud-value": ["24px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            overflow: hidden;
+            background-color: #121212;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(164, 230, 255, 0.05) 0%, transparent 60%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            background-position: center center;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: center center, 0 0, 0 0; }
+            100% { background-position: center center, 0 40px, 40px 0; }
+        }
+
+        .glow-border {
+            box-shadow: 0 0 10px rgba(164, 230, 255, 0.5), inset 0 0 10px rgba(164, 230, 255, 0.2);
+            border: 1px solid theme('colors.primary');
+        }
+
+        .latch-core {
+            animation: pulseCore 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseCore {
+            0% { box-shadow: 0 0 15px theme('colors.primary'), inset 0 0 10px theme('colors.primary'); }
+            100% { box-shadow: 0 0 30px theme('colors.primary'), inset 0 0 20px theme('colors.primary'); }
+        }
+
+        .orbital-ring {
+            animation: spinRing 4s linear infinite;
+        }
+
+        @keyframes spinRing {
+            100% { transform: rotate(360deg); }
+        }
+        
+        .energy-node {
+            animation: nodeFloat 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes nodeFloat {
+            0% { transform: translateY(-5px); box-shadow: 0 0 10px theme('colors.secondary'); }
+            100% { transform: translateY(5px); box-shadow: 0 0 25px theme('colors.secondary'); }
+        }
+
+        /* Glitch effect for HUD */
+        .glitch-text {
+            position: relative;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 theme('colors.error');
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: 1px 0 theme('colors.primary');
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+    </style>
+</head>
+<body class="text-on-surface h-screen w-screen relative">
+<!-- Playfield Anchors -->
+<!-- TopAppBar equivalent -->
+<header class="fixed top-0 w-full flex justify-between items-center px-hud-margin py-hud-gap z-50 bg-transparent">
+<div class="font-display-md text-display-md text-primary drop-shadow-[0_0_8px_rgba(164,230,255,0.8)] tracking-tighter">
+            LATCHORBIT LITE
+        </div>
+<div class="flex gap-4">
+<button class="text-primary hover:text-primary-container transition-colors scale-95 duration-75">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary-container transition-colors scale-95 duration-75">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+</button>
+</div>
+</header>
+<!-- SideNav equivalent (Game Status) -->
+<aside class="fixed left-0 top-1/2 -translate-y-1/2 flex flex-col gap-hud-gap ml-hud-margin z-40">
+<div class="flex flex-col gap-2">
+<div class="text-primary border-l-2 border-primary pl-2 transition-all duration-200">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">leaderboard</span>
+<span class="font-hud-label text-hud-label uppercase">Score</span>
+</div>
+<div class="font-hud-value text-hud-value text-primary mt-1 glitch-text" data-text="12,450">12,450</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="text-outline pl-2 transition-all duration-200 hover:text-secondary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">bolt</span>
+<span class="font-hud-label text-hud-label uppercase">Multiplier</span>
+</div>
+<div class="font-hud-value text-hud-value text-secondary mt-1">x4.2</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="text-outline pl-2 transition-all duration-200 hover:text-secondary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">shield</span>
+<span class="font-hud-label text-hud-label uppercase">Shields</span>
+</div>
+<div class="flex gap-1 mt-2">
+<div class="w-6 h-2 bg-primary border border-primary glow-border"></div>
+<div class="w-6 h-2 bg-primary border border-primary glow-border"></div>
+<div class="w-6 h-2 bg-transparent border border-error shadow-[0_0_5px_rgba(255,180,171,0.5)]"></div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="text-outline pl-2 transition-all duration-200 hover:text-secondary">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">equalizer</span>
+<span class="font-hud-label text-hud-label uppercase">Level</span>
+</div>
+<div class="font-hud-value text-hud-value mt-1">STAGE 04</div>
+</div>
+</div>
+</aside>
+<!-- Footer equivalent -->
+<footer class="fixed bottom-0 w-full flex justify-between items-end px-hud-margin pb-hud-margin opacity-50 z-40">
+<div class="font-hud-label text-[10px] uppercase text-secondary tracking-widest">
+            SYSTEM ONLINE // ORBITAL LATCH STABLE
+        </div>
+<div class="flex flex-col items-end gap-2">
+<div class="font-hud-label text-hud-label text-outline">CONTROLS</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 border border-outline-variant px-2 py-1 rounded">
+<span class="font-hud-value text-[14px] text-primary">SPACE</span>
+<span class="font-hud-label text-[10px] text-on-surface-variant uppercase">Rotate</span>
+</div>
+<div class="flex items-center gap-2 border border-outline-variant px-2 py-1 rounded">
+<span class="font-hud-value text-[14px] text-primary">P</span>
+<span class="font-hud-label text-[10px] text-on-surface-variant uppercase">Pause</span>
+</div>
+</div>
+</div>
+</footer>
+<!-- Central Playfield Canvas -->
+<main class="w-full h-full absolute inset-0 flex items-center justify-center overflow-hidden z-10">
+<!-- Player Latch -->
+<div class="relative w-32 h-32 flex items-center justify-center">
+<!-- Outer Orbital Ring -->
+<div class="absolute inset-0 border border-secondary rounded-full orbital-ring opacity-60 border-dashed"></div>
+<!-- Inner Ring -->
+<div class="absolute inset-4 border-2 border-primary rounded-full glow-border"></div>
+<!-- Core -->
+<div class="w-8 h-8 bg-primary rounded-full latch-core flex items-center justify-center">
+<div class="w-2 h-2 bg-surface rounded-full"></div>
+</div>
+<!-- Catcher Arm -->
+<div class="absolute w-2 h-20 bg-primary left-1/2 -top-10 -translate-x-1/2 origin-bottom glow-border" style="transform: rotate(45deg);"></div>
+</div>
+<!-- Incoming Energy Nodes -->
+<div class="absolute top-1/4 right-1/4 w-4 h-4 bg-secondary rounded-full energy-node border border-secondary"></div>
+<div class="absolute bottom-1/3 left-1/4 w-3 h-3 bg-tertiary rounded-full energy-node border border-tertiary" style="animation-delay: 1s;"></div>
+<div class="absolute top-1/2 right-1/3 w-5 h-5 bg-error rounded-full energy-node border border-error" style="animation-delay: 0.5s;"></div>
+</main>
+<!-- Pause Overlay (Hidden by default, shown here for structural demonstration) -->
+<div class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-[20px]" id="pause-overlay">
+<div class="w-full max-w-[400px] border border-white/10 p-8 flex flex-col items-center gap-8 relative overflow-hidden">
+<!-- Decorative corner elements -->
+<div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-primary"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-primary"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-primary"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-primary"></div>
+<h2 class="font-display-lg text-display-lg text-primary tracking-tighter drop-shadow-[0_0_10px_rgba(164,230,255,0.5)]">PAUSED</h2>
+<div class="flex flex-col gap-4 w-full">
+<button class="w-full py-3 border border-primary text-primary font-button text-button uppercase hover:bg-primary/10 hover:shadow-[0_0_15px_rgba(164,230,255,0.3)] transition-all">
+                    RESUME
+                </button>
+<button class="w-full py-3 border border-outline-variant text-on-surface-variant font-button text-button uppercase hover:border-secondary hover:text-secondary hover:bg-secondary/10 transition-all">
+                    RESTART
+                </button>
+<button class="w-full py-3 border border-outline-variant text-on-surface-variant font-button text-button uppercase hover:border-error hover:text-error hover:bg-error/10 transition-all">
+                    ABORT
+                </button>
+</div>
+</div>
+</div>
+<!-- Script for interactivity demo -->
+<script>
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'p' || event.key === 'P') {
+                const overlay = document.getElementById('pause-overlay');
+                if (overlay.classList.contains('hidden')) {
+                    overlay.classList.remove('hidden');
+                } else {
+                    overlay.classList.add('hidden');
+                }
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Game Settings - LatchOrbit Lite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Sora:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#ecb2ff",
+                        "on-tertiary-fixed": "#201c00",
+                        "on-primary-container": "#00566a",
+                        "tertiary-fixed": "#fde400",
+                        "inverse-primary": "#00677f",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#480063",
+                        "tertiary": "#f6de00",
+                        "secondary-fixed": "#f8d8ff",
+                        "on-primary-fixed": "#001f28",
+                        "on-secondary-fixed-variant": "#74009f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-background": "#e5e2e1",
+                        "primary-fixed": "#b7eaff",
+                        "surface": "#131313",
+                        "surface-container-highest": "#353534",
+                        "outline": "#859399",
+                        "inverse-surface": "#e5e2e1",
+                        "background": "#131313",
+                        "surface-bright": "#393939",
+                        "error-container": "#93000a",
+                        "surface-tint": "#4cd6ff",
+                        "tertiary-fixed-dim": "#dec800",
+                        "on-secondary": "#520071",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-container": "#594f00",
+                        "primary-container": "#00d1ff",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#313030",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed-variant": "#004e60",
+                        "tertiary-container": "#d7c200",
+                        "surface-dim": "#131313",
+                        "primary-fixed-dim": "#4cd6ff",
+                        "on-tertiary-fixed-variant": "#504700",
+                        "surface-container": "#201f1f",
+                        "on-surface-variant": "#bbc9cf",
+                        "surface-container-low": "#1c1b1b",
+                        "secondary-container": "#cf5cff",
+                        "on-primary": "#003543",
+                        "on-secondary-fixed": "#320047",
+                        "on-tertiary": "#373100",
+                        "secondary-fixed-dim": "#ecb2ff",
+                        "on-surface": "#e5e2e1",
+                        "primary": "#a4e6ff",
+                        "outline-variant": "#3c494e",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "hud-gap": "2rem",
+                        "hud-margin": "1.5rem",
+                        "container-padding": "1rem",
+                        "stack-sm": "0.5rem",
+                        "stack-xs": "0.25rem"
+                    },
+                    "fontFamily": {
+                        "hud-label": ["JetBrains Mono"],
+                        "button": ["Sora"],
+                        "display-md": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "body-sm": ["JetBrains Mono"],
+                        "h1-mobile": ["Sora"],
+                        "hud-value": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "hud-label": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "button": ["16px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "display-md": ["32px", { "lineHeight": "1.2", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "h1-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "hud-value": ["24px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(133, 147, 153, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(133, 147, 153, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .neon-border {
+            box-shadow: 0 0 8px rgba(164, 230, 255, 0.6), inset 0 0 8px rgba(164, 230, 255, 0.2);
+        }
+        .neon-text {
+            text-shadow: 0 0 8px rgba(164, 230, 255, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen w-full overflow-hidden flex items-center justify-center font-body-sm cyber-grid relative">
+<!-- Dimmed gameplay background elements to simulate being an overlay -->
+<div class="absolute inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center opacity-30">
+<div class="w-[600px] h-[600px] rounded-full border-[1px] border-secondary border-dashed animate-[spin_60s_linear_infinite]"></div>
+<div class="absolute w-[400px] h-[400px] rounded-full border-[1px] border-primary/50 animate-[spin_40s_linear_infinite_reverse]"></div>
+</div>
+<!-- Main Settings Modal Overlay -->
+<main class="relative z-10 w-full max-w-[420px] mx-4 backdrop-blur-[20px] bg-black/60 border border-primary/30 p-8 flex flex-col gap-8 shadow-[0_0_40px_rgba(0,0,0,0.8)]">
+<!-- Header -->
+<header class="flex items-center justify-between border-b border-primary/20 pb-4">
+<div class="flex items-center gap-3 text-primary neon-text">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<h1 class="font-display-md text-display-md uppercase tracking-tight">System</h1>
+</div>
+<span class="font-hud-label text-hud-label text-outline uppercase">Cfg_01</span>
+</header>
+<!-- Difficulty Segment -->
+<section class="flex flex-col gap-3">
+<h2 class="font-hud-label text-hud-label text-primary uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">speed</span>
+                Protocol Speed
+            </h2>
+<div class="flex w-full border border-outline/30 p-1 bg-surface-container-low/50">
+<button class="flex-1 py-2 font-hud-label text-hud-label uppercase text-outline hover:text-on-surface transition-colors">Casual</button>
+<button class="flex-1 py-2 font-hud-label text-hud-label uppercase text-primary border border-primary bg-primary/10 neon-border transition-all">Pro</button>
+<button class="flex-1 py-2 font-hud-label text-hud-label uppercase text-outline hover:text-on-surface transition-colors">Elite</button>
+</div>
+</section>
+<!-- Toggles -->
+<section class="flex flex-col gap-4 border-y border-outline/20 py-6">
+<!-- Music Toggle -->
+<div class="flex justify-between items-center group cursor-pointer" onclick="toggleSwitch(this)">
+<span class="font-hud-label text-hud-label text-on-surface uppercase tracking-widest flex items-center gap-3 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">music_note</span>
+                    Telemetry Audio
+                </span>
+<div class="w-10 h-5 border border-primary bg-primary/10 relative transition-colors toggle-track">
+<div class="absolute left-[20px] top-0.5 bottom-0.5 w-4 bg-primary neon-border transition-all toggle-thumb"></div>
+</div>
+</div>
+<!-- SFX Toggle -->
+<div class="flex justify-between items-center group cursor-pointer" onclick="toggleSwitch(this)">
+<span class="font-hud-label text-hud-label text-on-surface uppercase tracking-widest flex items-center gap-3 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">volume_up</span>
+                    Impact SFX
+                </span>
+<div class="w-10 h-5 border border-primary bg-primary/10 relative transition-colors toggle-track">
+<div class="absolute left-[20px] top-0.5 bottom-0.5 w-4 bg-primary neon-border transition-all toggle-thumb"></div>
+</div>
+</div>
+<!-- Screen Shake Toggle -->
+<div class="flex justify-between items-center group cursor-pointer" onclick="toggleSwitch(this, false)">
+<span class="font-hud-label text-hud-label text-outline uppercase tracking-widest flex items-center gap-3 group-hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">vibration</span>
+                    Haptic Feedback
+                </span>
+<div class="w-10 h-5 border border-outline bg-surface-container-low relative transition-colors toggle-track" data-active="false">
+<div class="absolute left-[2px] top-0.5 bottom-0.5 w-4 bg-outline transition-all toggle-thumb"></div>
+</div>
+</div>
+</section>
+<!-- Input Help -->
+<section class="flex flex-col gap-3">
+<h2 class="font-hud-label text-hud-label text-secondary uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">keyboard</span>
+                Input Matrix
+            </h2>
+<div class="grid grid-cols-2 gap-2">
+<div class="flex items-center gap-3 p-2 border border-outline/20 bg-surface-container-lowest/50">
+<kbd class="px-2 py-1 border border-outline text-primary font-hud-label text-[10px] uppercase">Space</kbd>
+<span class="font-hud-label text-[10px] text-outline uppercase">Rotate Latch</span>
+</div>
+<div class="flex items-center gap-3 p-2 border border-outline/20 bg-surface-container-lowest/50">
+<kbd class="px-2 py-1 border border-outline text-secondary font-hud-label text-[10px] uppercase">Shift</kbd>
+<span class="font-hud-label text-[10px] text-outline uppercase">Deploy Shield</span>
+</div>
+<div class="flex items-center gap-3 p-2 border border-outline/20 bg-surface-container-lowest/50 col-span-2 justify-center">
+<kbd class="px-2 py-1 border border-outline text-outline font-hud-label text-[10px] uppercase">ESC</kbd>
+<span class="font-hud-label text-[10px] text-outline uppercase">Pause / System</span>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<div class="flex flex-col gap-3 mt-2">
+<button class="w-full py-4 border border-primary text-primary font-button text-button uppercase tracking-wider hover:bg-primary/10 hover:shadow-[0_0_15px_rgba(164,230,255,0.4)] transition-all relative overflow-hidden group">
+<div class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-primary/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+                Save &amp; Return
+            </button>
+<button class="w-full py-3 border border-outline/40 text-outline font-hud-label text-hud-label uppercase tracking-widest hover:text-error hover:border-error hover:bg-error/10 transition-all">
+                Reset Defaults
+            </button>
+</div>
+</main>
+<script>
+        // Simple toggle logic for the UI demonstration
+        function toggleSwitch(element, initialState = true) {
+            const track = element.querySelector('.toggle-track');
+            const thumb = element.querySelector('.toggle-thumb');
+            const label = element.querySelector('span.text-outline, span.text-on-surface');
+            
+            let isActive = track.getAttribute('data-active') === 'true';
+            if (track.getAttribute('data-active') === null) isActive = initialState;
+
+            isActive = !isActive;
+            track.setAttribute('data-active', isActive);
+
+            if (isActive) {
+                track.className = 'w-10 h-5 border border-primary bg-primary/10 relative transition-colors toggle-track';
+                thumb.className = 'absolute left-[20px] top-0.5 bottom-0.5 w-4 bg-primary neon-border transition-all toggle-thumb';
+                if(label) label.className = 'font-hud-label text-hud-label text-on-surface uppercase tracking-widest flex items-center gap-3 group-hover:text-primary transition-colors';
+            } else {
+                track.className = 'w-10 h-5 border border-outline bg-surface-container-low relative transition-colors toggle-track';
+                thumb.className = 'absolute left-[2px] top-0.5 bottom-0.5 w-4 bg-outline transition-all toggle-thumb';
+                if(label) label.className = 'font-hud-label text-hud-label text-outline uppercase tracking-widest flex items-center gap-3 group-hover:text-on-surface transition-colors';
+            }
+        }
+    </script>
+</body></html>
